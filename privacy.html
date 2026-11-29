@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liveback | プライバシーポリシー / Privacy Policy</title>
+<link rel="icon" href="assets/liveback-mark-small.svg" type="image/svg+xml">
+<link rel="canonical" href="https://koorinonaka.github.io/liveback/privacy.html">
+<meta name="theme-color" content="#0d0e11">
+<style>
+  :root { color-scheme: dark light; --ink: #eceef2; --soft: #9aa0ab; --bg: #0d0e11; --line: #2a2d34; }
+  @media (prefers-color-scheme: light) { :root { --ink: #16181d; --soft: #5d6370; --bg: #fff; --line: #d8dbe1; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.8 system-ui, "Segoe UI", "Yu Gothic UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 40px 0 8px; }
+  p, li { margin: 0 0 12px; }
+  .meta, footer { color: var(--soft); font-size: 14px; }
+  section + section { border-top: 1px solid var(--line); margin-top: 64px; padding-top: 48px; }
+  a { color: inherit; }
+  code { font-size: 14px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<p class="meta"><a href="./">Liveback</a> · <a href="#en">English</a></p>
+
+<section id="ja" lang="ja">
+<h1>プライバシーポリシー</h1>
+<p class="meta">最終更新日: 2026 年 11 月 29 日</p>
+<p>このページは、Windows 用の録画アプリ Liveback (以下「本アプリ」) が扱う情報を説明します。対象は Microsoft Store 版と、GitHub で配布するインストーラ版です。</p>
+
+<h2>集める情報</h2>
+<p>本アプリは個人情報を集めません。アカウントの登録はありません。利用状況の統計、広告、クラッシュレポートの送信もありません。</p>
+
+<h2>録画と書き出した動画</h2>
+<p>録画と書き出した動画は PC の中にだけ保存し、外部へ送りません。</p>
+<ul>
+<li>録画は設定の「保存先」で選んだフォルダに書きます。既定のフォルダは、インストーラ版が <code>%LOCALAPPDATA%\Liveback\buffer</code>、Microsoft Store 版が <code>%USERPROFILE%\Videos\Liveback\buffer</code> です。</li>
+<li>録画には録画の対象に選んだアプリか画面の映像と、選んだ音が入ります。マイクの音は、利用者がマイクを選んだときだけ録ります。</li></ul>
+
+<h2>PC に保存する情報</h2>
+<ul>
+<li>設定は <code>%APPDATA%\com.liveback.desktop\settings.json</code> に保存します。</li>
+<li>動作の記録 (ログ) は <code>%LOCALAPPDATA%\com.liveback.desktop</code> に保存します。古いログは自動で消します。</li>
+<li>Microsoft Store 版では、Windows が設定とログをアプリのパッケージのフォルダに置くことがあります。そのときは本アプリをアンインストールすると、設定とログも消えます。</li>
+<li>インストーラ版は、通知・録画ファイル (<code>.lvb</code>) の関連付けとサムネイル・サインイン時の起動のために、現在のユーザーのレジストリ (<code>HKEY_CURRENT_USER</code>) に書き込みます。Microsoft Store 版では、これらを Windows がパッケージから登録します。</li>
+</ul>
+<p>これらは PC の中だけにあり、外部へ送りません。</p>
+
+<h2>通信</h2>
+<p>Microsoft Store 版はインターネットと通信しません。更新は Microsoft Store が行います。</p>
+<p>GitHub で配布する版は更新の確認のためだけにインターネットと通信します。</p>
+<ul>
+<li>設定で更新の確認がオンのとき、起動の後と 24 時間ごとに、GitHub の API (<code>api.github.com</code>) へ最新のリリースを問い合わせます。</li>
+<li>利用者が設定の更新のボタンを押したときだけ、新しいインストーラを GitHub からダウンロードします。</li>
+<li>送る情報は通常の HTTPS のリクエストだけで、本アプリが独自の情報を付け加えることはありません。IP アドレスなどのリクエストの情報は GitHub が受け取り、<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub のプライバシーステートメント</a>に従って扱います。</li>
+<li>設定で更新の確認をオフにすると、本アプリはインターネットと一切通信しません。</li>
+</ul>
+
+<h2>MCP サーバー</h2>
+<p>設定で MCP サーバーをオンにすると、本アプリは同じ PC のアプリからの要求を受け付けます。既定はオフです。</p>
+<ul>
+<li>受け付けるのは、同じ PC の中からの接続 (<code>127.0.0.1</code>) だけです。ほかの PC からは接続できません。</li>
+<li>接続したアプリは録画の一覧・マーカー・録画の画像を読めます。マーカーやコメントの追加、範囲の書き出し、録画の開始と停止もできます。録画を消すことはできません。</li>
+<li>本アプリがこのしくみを使って外部へ情報を送ることはありません。</li>
+</ul>
+
+<h2>第三者への提供</h2>
+<p>本アプリは情報を集めないため、第三者に提供する情報はありません。</p>
+
+<h2>このポリシーの変更</h2>
+<p>内容を変えるときは、このページを更新し、最終更新日を改めます。</p>
+
+<h2>問い合わせ</h2>
+<p>質問は <a href="https://github.com/koorinonaka/liveback/issues">GitHub の Issues</a> で受け付けます。</p>
+</section>
+
+<section id="en" lang="en">
+<h1>Privacy Policy</h1>
+<p class="meta">Last updated: November 29, 2026</p>
+<p>This page explains what information Liveback, a recording app for Windows (“the app”), handles. It covers the Microsoft Store version and the installer version distributed on GitHub.</p>
+
+<h2>Information we collect</h2>
+<p>The app collects no personal information. There is no account. The app sends no usage statistics, no ads and no crash reports.</p>
+
+<h2>Your recordings and exports</h2>
+<p>Recordings and exported videos are stored only on your PC and are never sent anywhere.</p>
+<ul>
+<li>Recordings are written to the folder chosen under Storage location in Settings. The default is <code>%LOCALAPPDATA%\Liveback\buffer</code> for the installer version and <code>%USERPROFILE%\Videos\Liveback\buffer</code> for the Microsoft Store version.</li>
+<li>A recording holds the picture of the app or screen you chose to record and the sounds you chose. Your microphone is recorded only when you select it.</li></ul>
+
+<h2>Information stored on your PC</h2>
+<ul>
+<li>Settings are stored in <code>%APPDATA%\com.liveback.desktop\settings.json</code>.</li>
+<li>Logs are stored in <code>%LOCALAPPDATA%\com.liveback.desktop</code>. Old logs are deleted automatically.</li>
+<li>In the Microsoft Store version, Windows may keep the settings and logs in the app's package folder. Uninstalling the app then deletes them as well.</li>
+<li>The installer version writes to the current user's registry (<code>HKEY_CURRENT_USER</code>) for notifications, the recording file (<code>.lvb</code>) association and thumbnails, and start at sign-in. In the Microsoft Store version, Windows registers these from the package.</li>
+</ul>
+<p>This information stays on your PC and is never sent anywhere.</p>
+
+<h2>Network</h2>
+<p>The Microsoft Store version makes no internet connections. Microsoft Store handles its updates.</p>
+<p>The version distributed on GitHub connects to the internet only to check for updates.</p>
+<ul>
+<li>While the update check is on in Settings, the app asks the GitHub API (<code>api.github.com</code>) for the latest release after start-up and every 24 hours.</li>
+<li>Only when you press the Update button in Settings does the app download the new installer from GitHub.</li>
+<li>The app sends an ordinary HTTPS request and adds no information of its own. GitHub receives the request details, such as your IP address, and handles them under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</li>
+<li>Turn off the update check in Settings, and the app makes no internet connections at all.</li>
+</ul>
+
+<h2>MCP server</h2>
+<p>When you turn on the MCP server in Settings, the app accepts requests from apps on the same PC. It is off by default.</p>
+<ul>
+<li>It accepts connections from the same PC only (<code>127.0.0.1</code>). Other PCs cannot connect.</li>
+<li>A connected app can read the list of recordings, markers and frames of a recording. It can also add markers and comments, export a range, and start and stop recording. It cannot delete recordings.</li>
+<li>The app never uses this to send information anywhere.</li>
+</ul>
+
+<h2>Sharing with third parties</h2>
+<p>The app collects no information, so it has nothing to share with third parties.</p>
+
+<h2>Changes to this policy</h2>
+<p>When this policy changes, this page is updated along with the date above.</p>
+
+<h2>Contact</h2>
+<p>Send questions through <a href="https://github.com/koorinonaka/liveback/issues">GitHub Issues</a>.</p>
+</section>
+
+<footer><p>© 2026 koorinonaka · <a href="./">Liveback</a></p></footer>
+</main>
+</body>
+</html>
