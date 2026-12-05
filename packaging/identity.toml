@@ -1,0 +1,15 @@
+# The MSIX manifest's Identity (scripts/New-Msix.ps1 writes it into packaging/AppxManifest.xml).
+# [store] must match the Product identity Partner Center shows once the name is reserved.
+# [local] is for a local Add-AppxPackage -Register check. The Store does not accept it.
+
+[local]
+name = "LivebackLocal"
+publisher = "CN=LivebackLocal"
+publisher_display_name = "LivebackLocal"
+
+# name stays empty until "Liveback" is reserved (docs/store/checklist.md, B and C).
+# publisher and publisher_display_name are the developer account's, shared with its other apps.
+[store]
+name = "koorinonaka.Liveback"
+publisher = "CN=665C001C-8134-4A76-8CD9-8A203E0CF0AB"
+publisher_display_name = "koorinonaka"

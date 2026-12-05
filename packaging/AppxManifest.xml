@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Store build's (MSIX) manifest template. scripts/New-Msix.ps1 fills the {{...}} marks:
+     Identity from packaging/identity.toml, Version from Cargo.toml, THUMB_CLSID from
+     CLSID_LIVIA_THUMBNAIL in crates/livia-thumb/src/lib.rs.
+     No unvirtualizedResources: a sibling app's identical declaration was rejected in
+     certification (10.6.3 Capabilities). So AppData writes stay virtualized: on a PC that
+     never ran the GitHub build, settings, logs and the default buffer land under
+     %LOCALAPPDATA%\Packages\<PFN>\LocalCache and go away with the package. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap11="http://schemas.microsoft.com/appx/manifest/uap/windows10/11"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:desktop2="http://schemas.microsoft.com/appx/manifest/desktop/windows10/2"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  IgnorableNamespaces="uap uap11 rescap desktop desktop2 com">
+  <Identity Name="{{NAME}}" Publisher="{{PUBLISHER}}" Version="{{VERSION}}" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Liveback</DisplayName>
+    <PublisherDisplayName>{{PUBLISHER_DISPLAY_NAME}}</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <!-- 22621: Windows 11 22H2, the floor site/index.html states. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22621.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="ja-jp" />
+    <Resource Language="en-us" />
+  </Resources>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <!-- GraphicsCaptureSession.IsBorderRequired = false (src/capture/worker.rs). General-use. -->
+    <uap11:Capability Name="graphicsCaptureWithoutBorder" />
+    <!-- The optional microphone track (src/capture/audio). A packaged app needs it declared. -->
+    <DeviceCapability Name="microphone" />
+  </Capabilities>
+  <Applications>
+    <Application Id="App" Executable="liveback.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Liveback" Description="Liveback"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- installer/liveback.nsi's .lvb association and thumbnail handler, declared instead of written to HKCU. -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="lvb">
+            <uap:DisplayName>Liveback Session</uap:DisplayName>
+            <uap:Logo>Assets\LvbFile.png</uap:Logo>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.lvb</uap:FileType>
+            </uap:SupportedFileTypes>
+            <desktop2:ThumbnailHandler Clsid="{{THUMB_CLSID}}" />
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <!-- Same Application as the association: makeappx resolves the handler's Clsid
+             against the ComServer classes declared here (keyref). -->
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="Liveback thumbnail handler">
+              <com:Class Id="{{THUMB_CLSID}}" Path="livia_thumb.dll" ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+        <desktop:Extension Category="windows.startupTask" Executable="liveback.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="LivebackStartup" Enabled="false" DisplayName="Liveback" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>
